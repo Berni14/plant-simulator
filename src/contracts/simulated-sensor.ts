@@ -80,6 +80,11 @@ export interface SimulatedSensorStatus {
   /** Nivel de batería simulado, de 0 a 100. */
   readonly batteryLevel: number;
   readonly connected: boolean;
+  /**
+   * Último instante virtual con conexión, ISO 8601 UTC: el actual si está conectado.
+   * `null` si la simulación en curso arrancó desconectada y sigue así.
+   */
+  readonly lastSeenAt: string | null;
   /** Vínculo con la planta. No forma parte de la simulación: `reset` no lo cambia. */
   readonly plantId: string | null;
   /** Valores forzados con `overrideMetric`. Vacío si no hay ninguno. */

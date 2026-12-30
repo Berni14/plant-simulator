@@ -32,6 +32,8 @@ interface Sensor {
   readingsGenerated: number;
   batteryLevel: number;
   connected: boolean;
+  /** Instante virtual de la desconexión. Solo se usa mientras `connected` es falso. */
+  disconnectedAt: number | null;
   plantId: string | null;
   overrides: Partial<Record<Metric, number>>;
 }
@@ -82,6 +84,7 @@ export class FlowerCareSimulator implements SimulatorControl {
       readingsGenerated: 0,
       batteryLevel: config.initialBatteryLevel,
       connected: true,
+      disconnectedAt: null,
       plantId: input.plantId ?? null,
       overrides: {},
     };
@@ -97,6 +100,8 @@ export class FlowerCareSimulator implements SimulatorControl {
   start(sensorId: string): SimulatedSensorStatus {
     const sensor = this.transition(sensorId, 'start', ['stopped'], 'running');
     Object.assign(sensor, initialSimulation(sensor.config));
+    // El reloj vuelve al inicio: una desconexión anterior quedaría en el futuro.
+    sensor.disconnectedAt = null;
     return toStatus(sensor);
   }
 
@@ -192,6 +197,7 @@ export class FlowerCareSimulator implements SimulatorControl {
 
   simulateDisconnect(sensorId: string): SimulatedSensorStatus {
     const sensor = this.find(sensorId);
+    if (sensor.connected) sensor.disconnectedAt = sensor.virtualTime;
     sensor.connected = false;
     return toStatus(sensor);
   }
@@ -296,6 +302,7 @@ function freezeConfig(config: SimulatedSensorConfig): SimulatedSensorConfig {
 }
 
 function toStatus(sensor: Sensor): SimulatedSensorStatus {
+  const lastSeenAt = sensor.connected ? sensor.virtualTime : sensor.disconnectedAt;
   return {
     config: sensor.config,
     state: sensor.state,
@@ -303,6 +310,7 @@ function toStatus(sensor: Sensor): SimulatedSensorStatus {
     readingsGenerated: sensor.readingsGenerated,
     batteryLevel: sensor.batteryLevel,
     connected: sensor.connected,
+    lastSeenAt: lastSeenAt === null ? null : toIso(lastSeenAt),
     plantId: sensor.plantId,
     overrides: { ...sensor.overrides },
   };

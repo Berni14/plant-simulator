@@ -39,7 +39,10 @@ export interface SimulatorControl {
   create(input: CreateSimulatedSensorInput): SimulatedSensorStatus;
   remove(sensorId: string): void;
 
-  /** `stopped` → `running`. Arranca desde las condiciones iniciales. */
+  /**
+   * `stopped` → `running`. Arranca el reloj y el ambiente desde las condiciones
+   * iniciales. No cambia batería, conexión, contador ni valores forzados.
+   */
   start(sensorId: string): SimulatedSensorStatus;
   /** `running` → `paused`. Congela el reloj virtual. */
   pause(sensorId: string): SimulatedSensorStatus;
@@ -71,7 +74,10 @@ export interface SimulatorControl {
   setInitialConditions(sensorId: string, conditions: InitialConditions): SimulatedSensorStatus;
   assignPlant(sensorId: string, plantId: string | null): SimulatedSensorStatus;
 
-  /** Simula un riego: la humedad sube hasta el valor indicado. */
+  /**
+   * Simula un riego: la humedad sube hasta el valor indicado. Si ya es mayor, no cambia.
+   * Lanza INVALID_STATE_TRANSITION en `stopped`, porque `start` descartaría el riego.
+   */
   simulateWatering(sensorId: string, targetMoisture: number): SimulatedSensorStatus;
   /** Fuerza el valor de una métrica en todas las lecturas hasta llamar a `clearOverride`. */
   overrideMetric(sensorId: string, metric: Metric, value: number): SimulatedSensorStatus;
@@ -82,7 +88,10 @@ export interface SimulatorControl {
   simulateReconnect(sensorId: string): SimulatedSensorStatus;
   setBatteryLevel(sensorId: string, level: number): SimulatedSensorStatus;
 
-  /** Lanza SENSOR_DISCONNECTED si el sensor está desconectado. */
+  /**
+   * Se puede leer en cualquier estado; en pausa o parado, el ambiente está congelado.
+   * Lanza SENSOR_DISCONNECTED si el sensor está desconectado.
+   */
   readCurrent(sensorId: string): NormalizedReading;
   status(sensorId: string): SimulatedSensorStatus;
   list(): readonly SimulatedSensorStatus[];

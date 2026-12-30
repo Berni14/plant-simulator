@@ -91,6 +91,22 @@ export function validateCreateInput(input: unknown): ValidationResult {
   return toResult(errors);
 }
 
+export function validateMetricValue(metric: unknown, value: unknown): ValidationResult {
+  const errors: string[] = [];
+  if (typeof metric === 'string' && isMetric(metric)) {
+    checkNumber(errors, metric, value, METRIC_LIMITS[metric]);
+  } else {
+    errors.push(`metric debe ser una de: ${METRICS.join(', ')}`);
+  }
+  return toResult(errors);
+}
+
+export function validateBatteryLevel(level: unknown): ValidationResult {
+  const errors: string[] = [];
+  checkNumber(errors, 'batteryLevel', level, BATTERY_LIMITS);
+  return toResult(errors);
+}
+
 function toResult(errors: readonly string[]): ValidationResult {
   return errors.length === 0 ? { ok: true } : { ok: false, errors };
 }

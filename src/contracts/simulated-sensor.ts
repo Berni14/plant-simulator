@@ -33,7 +33,7 @@ export interface ScenarioParameters {
   readonly temperatureAmplitude: number;
   /** Cambio de la temperatura media por día simulado (rampa), en °C. */
   readonly temperatureDriftPerDay: number;
-  /** Luz máxima al mediodía en lux. */
+  /** Luz máxima al mediodía en lux. La hora UTC se usa como hora solar. */
   readonly lightPeak: number;
   /** Variación máxima de conductividad por hora, en µS/cm. */
   readonly conductivityVolatility: number;

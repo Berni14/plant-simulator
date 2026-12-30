@@ -4,13 +4,32 @@ Simulador de sensores Xiaomi Flower Care para desarrollar y probar Plant Assista
 sin hardware. Genera lecturas de humedad, temperatura, luz y conductividad con el
 mismo formato que un sensor físico.
 
-**Estado:** los contratos (Etapa 2) están definidos. El motor de simulación (Etapa 3)
-todavía no existe.
+**Estado:** están los contratos (Etapa 2) y el motor de simulación en memoria (Etapa 3).
+Falta el adaptador que lo conecta al resto de la app mediante `SensorAdapter`.
 
 ## Instalación
 
 ```bash
 npm install
+```
+
+## Uso
+
+```ts
+import { FlowerCareSimulator } from './src/index.js';
+
+const simulator = new FlowerCareSimulator();
+simulator.create({
+  sensorId: 'sensor-1',
+  model: 'flower-care',
+  scenario: 'LOW_MOISTURE',
+  speed: 10,
+  seed: 42,
+  initialVirtualTime: '2026-01-15T08:00:00Z',
+  initialConditions: { moisture: 50, temperature: 20, light: 1000, conductivity: 800 },
+});
+simulator.start('sensor-1');
+simulator.readCurrent('sensor-1');
 ```
 
 ## Scripts
@@ -25,4 +44,5 @@ npm install
 ## Documentación
 
 - Contratos: [src/contracts/](src/contracts/)
+- Motor: [src/engine/](src/engine/)
 - Mejoras de la Etapa 2, pendientes de revisión: [MEJORAS-ETAPA-2.md](MEJORAS-ETAPA-2.md)

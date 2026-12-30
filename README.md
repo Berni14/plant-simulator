@@ -7,7 +7,16 @@ mismo formato que un sensor físico.
 **Estado:** están los contratos (Etapa 2), el motor de simulación en memoria (Etapa 3)
 y el adaptador que lo conecta al resto de la app mediante `SensorAdapter`.
 
-## Instalación
+## Instalación en otro proyecto
+
+```bash
+npm install github:Berni14/plant-simulator
+```
+
+npm descarga el repositorio y lo compila. Para fijar una versión, añade `#` y una
+etiqueta, rama o commit. El paquete usa módulos ESM e incluye los tipos.
+
+## Desarrollo
 
 ```bash
 npm install
@@ -16,7 +25,7 @@ npm install
 ## Uso
 
 ```ts
-import { FlowerCareSimulator, FlowerCareSimulatorAdapter } from './src/index.js';
+import { FlowerCareSimulator, FlowerCareSimulatorAdapter } from 'plant-assistant-flower-care-simulator';
 
 const simulator = new FlowerCareSimulator();
 simulator.create({

@@ -3,12 +3,28 @@
   "version": "0.1.0",
   "private": true,
   "description": "Simulador de sensores Xiaomi Flower Care para Plant Assistant",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Berni14/plant-simulator.git"
+  },
   "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "build": "tsc -p tsconfig.build.json",
+    "build": "npm run clean && tsc -p tsconfig.build.json",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "clean": "node -e \"fs.rmSync('dist', { recursive: true, force: true })\"",
+    "prepare": "npm run build"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",

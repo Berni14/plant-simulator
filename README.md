@@ -58,4 +58,3 @@ await adapter.read('sensor-1');
 - Contratos: [src/contracts/](src/contracts/)
 - Motor: [src/engine/](src/engine/)
 - Adaptador: [src/adapter/](src/adapter/)
-- Mejoras de la Etapa 2, pendientes de revisión: [MEJORAS-ETAPA-2.md](MEJORAS-ETAPA-2.md)
